@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+body { @apply bg-ivory text-ink font-sans antialiased; font-size: 1.125rem; line-height: 1.7rem; margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 4px solid #9A4A00; outline-offset: 3px; }
+
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: .75; } 100% { transform: scale(1.4); opacity: 0; } }
+.pulse-ring { animation: pulse-ring 1.4s ease-out infinite; }
+@keyframes siren { 0%, 100% { background-color: #B3261E; } 50% { background-color: #8F1E18; } }
+.siren { animation: siren 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring, .siren { animation: none; }
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
